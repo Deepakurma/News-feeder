@@ -5,6 +5,7 @@ from langchain_core.documents import Document
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_chroma import Chroma
+from model import model_filtering
 
 BASE_DIR = Path(__file__).resolve().parent
 JSON_PATH = BASE_DIR.parent / "feed_puller" / "general_news.json"
@@ -70,6 +71,7 @@ print("Saved to chroma!")
 
 # --------------------------------Fetch topic based articles from vector-store for model-----------------------------
 
+
 def retrieve_relavant_topics(vector_db, topics):
     fetched_docs = {}
 
@@ -94,3 +96,14 @@ def retrieve_relavant_topics(vector_db, topics):
                 }
 
     return list(fetched_docs.values())
+
+
+DEFAULT_TOPIC_QUERIES = [
+    "AI models, LLMs, developer tools, cybersecurity, and semiconductors",
+    "Indian economy, RBI policy, markets, stocks, startups, and corporate deals",
+    "Real estate, infrastructure, energy, and industrial policy",
+    "Major global politics, geopolitics, and international trade",
+]
+
+fetched_articles = retrieve_relavant_topics(DEFAULT_TOPIC_QUERIES)
+filtered_articles = model_filtering(fetched_articles)
