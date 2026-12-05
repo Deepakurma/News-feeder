@@ -107,3 +107,11 @@ DEFAULT_TOPIC_QUERIES = [
 
 fetched_articles = retrieve_relavant_topics(DEFAULT_TOPIC_QUERIES)
 filtered_articles = model_filtering(fetched_articles)
+
+print(f"Results of the run: \n")
+
+for i, item in enumerate(filtered_articles[:5], 1):
+    print(f"{i}. {item['title']} ({item['source']})")
+    for bullet in item["summary"]:
+        print(f"   - {bullet}")
+    print(f"   Link: {item['link']}\n")
