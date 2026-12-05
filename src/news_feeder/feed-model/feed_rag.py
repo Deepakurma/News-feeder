@@ -70,14 +70,6 @@ print("Saved to chroma!")
 
 # --------------------------------Fetch topic based articles from vector-store for model-----------------------------
 
-DEFAULT_TOPIC_QUERIES = [
-    "AI models, LLMs, developer tools, cybersecurity, and semiconductors",
-    "Indian economy, RBI policy, markets, stocks, startups, and corporate deals",
-    "Real estate, infrastructure, energy, and industrial policy",
-    "Major global politics, geopolitics, and international trade",
-]
-
-
 def retrieve_relavant_topics(vector_db, topics):
     fetched_docs = {}
 
